@@ -1,0 +1,10 @@
+# CommerceIQ Requirements
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.2.0
+xgboost>=2.0.0
+scipy>=1.10.0
+dash>=2.15.0
+dash-bootstrap-components>=1.5.0
+psycopg2-binary>=2.9.0
+dbt-postgres>=1.7.0
