@@ -39,18 +39,18 @@ We look at customer data and find:
   - **M** = Monetary (How much do they spend?)
 
 🎯 **Customer Types**:
-- 🌟 Champions - Buy lots, all the time!
-- ❤️ Loyal Customers - Your regular friends
-- 😢 At Risk - Haven't bought recently, might leave
-- 👋 Lost Friends - Haven't been around for a while
+- 🌟 VIP - Buy lots, all the time!
+- ❤️ Good - Your regular friends
+- 😢 Needs Attention - Haven't bought recently, might leave
+- 👋 New/Low Value - Just started or don't buy much
 
 ### Part 2: Purchase Predictor 🤖
 We predict: **"Will this customer buy something in the next 90 days?"**
 
-We use three prediction methods:
-1. **Friendly Guess AI** - Simple but smart
-2. **Smart Detective AI** - Looks at many patterns
-3. **Super Calculator AI** - The most powerful predictor
+We use **XGBoost** (Smart Detective AI) to make predictions:
+- Looks at customer history
+- Finds patterns in what they buy
+- Guesses who will buy next
 
 ### Part 3: Profit Dashboard 💰
 A colorful page that shows:
@@ -62,10 +62,9 @@ A colorful page that shows:
 
 ## 🚀 Quick Demo Steps
 
-1. **Get our data** (customer shopping records)
-2. **Run the computer detective**: `python src/ingestion.py`
-3. **Ask questions**: `python src/prediction.py`
-4. **See pretty charts**: Open Power BI dashboard
+1. **Run the dashboard**: `streamlit run dashboard/app.py`
+2. **Try RFM analysis**: `python -c "from src.rfm_engine import *; run_pipeline()"`
+3. **Try predictions**: `python -c "from src.prediction_engine import *; run_pipeline()"`
 
 ---
 
@@ -77,8 +76,8 @@ A colorful page that shows:
 | Big Notebook | Excel file |
 | Super Organizer | PostgreSQL database |
 | Math Wizards | dbt (data build tool) |
-| Smart Guesser | Machine Learning |
-| Pretty Charts | Power BI |
+| Smart Guesser | XGBoost + Machine Learning |
+| Pretty Charts | Streamlit Dashboard |
 
 ---
 
@@ -100,30 +99,51 @@ After studying this project, you'll understand:
 ├── 📖 README.md ← THIS FILE - Your guide!
 │
 ├── 📁 src/           ← Python programs
-│   ├── ingestion.py       ← The customer detective 🕵️
-│   └── prediction.py      ← The prediction magic ✨
+│   ├── data_prep.py     ← Loads and prepares data 📥
+│   ├── rfm_engine.py    ← Finds VIP customers 🕵️
+│   └── prediction_engine.py ← Predicts purchases 🔮
 │
 ├── 📁 sql/           ← Database questions
-│   ├── stg/         ← Raw customer questions
-│   ├── inter/       ← Smart analysis questions
-│   └── marts/       ← Money-making insights
+│   ├── inter/         ← Smart analysis questions
+│   │   ├── orders_raw.sql
+│   │   └── customers_raw.sql
+│   │
+│   ├── marts/         ← Money-making insights
+│   │   ├── rfm_summary.sql
+│   │   └── customer_purchases.sql
+│   │
+│   ├── dbt_project.yml
+│   └── README.md
 │
-├── 📁 tests/         ← Safety checks (will all pass!)
 ├── 📁 dashboard/     ← Pretty charts for your boss
-└── 📁 docs/          ← More grown-up explanations
+│   └── app.py         ← Kid-friendly Streamlit dashboard
+│
+├── 📁 models/        ← Saved AI models
+├── 📁 tests/         ← Safety checks
+│   └── test_commerceiq.py
+│
+├── 📁 docs/          ← More grown-up explanations
+├── 📁 data/          ← Where data lives
+├── 📁 reports/       ← Output files
+└── requirements.txt  ← Tools we need
 ```
 
 ---
 
-## 🧪 Test Results (All Should Pass! ✅)
+## 📊 Test Results (All Should Pass! ✅)
 
 ```bash
-pytest tests/test_prediction.py -v
+pytest tests/test_commerceiq.py -v
 
-✅ test_rfm_calculation_logic - Can we count customers right?
-✅ test_segment_assignment_logic - Can we group customers right?
-✅ test_data_cleaning_validation - Can we spot bad data?
-✅ test_total_price_calculation - Does money math work?
+✅ RFM pipeline runs successfully
+✅ R score range [1-5]
+✅ F score range [1-5]
+✅ M score range [1-5]
+✅ Total RFM range [3-15]
+✅ Recency non-negative (no leakage)
+✅ Segment labels exist
+✅ Prediction AUC is valid
+✅ Predictions are valid probabilities
 ```
 
 ---
@@ -153,18 +173,17 @@ pytest tests/test_prediction.py -v
 pip install -r requirements.txt
 
 # Test if everything works
-pytest tests/ -v
+pytest tests/test_commerceiq.py -v
 
-# See what the code does
-python src/ingestion.py
-python src/prediction.py
+# Run the dashboard
+streamlit run dashboard/app.py
 ```
 
 ---
 
 ## 🏷️ Tags for Job Apps
 
-`#Python` `#MachineLearning` `#DataAnalysis` `#Retail` `#CustomerAnalytics` `#RFMSegmentation` `#PredictionModels` `#PowerBI` `#SQL` `#dbt`
+`#Python` `#MachineLearning` `#DataAnalysis` `#Retail` `#CustomerAnalytics` `#RFMSegmentation` `#PredictionModels` `#Streamlit` `#SQL` `#dbt` `#XGBoost`
 
 ---
 

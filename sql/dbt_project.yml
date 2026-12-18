@@ -1,0 +1,29 @@
+name: commerceiq
+version: "1.0.0"
+profile: commerceiq
+
+config-version: 2
+
+model-paths: ["marts", "inter"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+resource-paths: ["models"]
+
+models:
+  commerceiq:
+    +materialized: table
+    marts:
+      +materialized: table
+    inter:
+      +materialized: table
+
+sources:
+  - name: raw
+    database: raw_db
+    schema: raw_schema
+    tables:
+      - name: online_retail
+        description: "UCI Online Retail II Dataset - Transaction data"
